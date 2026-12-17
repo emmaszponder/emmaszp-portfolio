@@ -2,7 +2,7 @@ const projects = [
   {
     slug: "college-town-home-sales",
     title: "College-Town Home Sales Data Report",
-    year: "Year not listed",
+    year: "2026",
     category: "Data & Business Analytics",
     group: "analytics",
     course: "Independent report",
@@ -73,7 +73,7 @@ const projects = [
   {
     slug: "grocery-cost-pass-through",
     title: "Grocery Wholesaling Cost Pass-Through Analysis",
-    year: "Year not listed",
+    year: "2026",
     category: "Data & Business Analytics",
     group: "analytics",
     course: "BADM 550",
@@ -205,7 +205,7 @@ const projects = [
   {
     slug: "urban-green-space-well-being",
     title: "Urban Public Green Space and Well-Being: Group Debate Synthesis",
-    year: "Year not listed",
+    year: "2026",
     category: "Research & Strategy",
     group: "research",
     description: "An essay synthesizing a class debate on whether urban development should provide public green space to support human health and well-being. It brings theoretical perspectives and practical considerations together without naming individual classmates.",
@@ -239,7 +239,7 @@ const projects = [
   {
     slug: "radio-communications-human-factors",
     title: "Radio Communications System Human Factors Critique",
-    year: "Year not listed",
+    year: "2025",
     category: "Research & Strategy",
     group: "research",
     description: "An individual course presentation examining radio wave communications through cognitive and perceptual psychology. The critique considers how signal conditions and workload interact with attention, interpretation, and response.",
@@ -273,7 +273,7 @@ const projects = [
   {
     slug: "las-profile-awards-records",
     title: "Profile and External Awards Record Updates in LAS Records",
-    year: "Year not listed",
+    year: "2026",
     category: "Data & Business Analytics",
     group: "analytics",
     description: "Work in LAS records updating profile information and external awards records. The process centers on careful verification, consistent record conventions, and clear documentation while protecting private and confidential information.",
