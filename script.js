@@ -23,7 +23,7 @@ const projects = [
   {
     slug: "chicago-mobility-warehouse",
     title: "Chicago Multimodal Mobility Data Warehouse",
-    year: "Year not listed",
+    year: "2026",
     category: "Data & Business Analytics",
     group: "analytics",
     course: "BADM 554",
@@ -37,6 +37,37 @@ const projects = [
       ["Evaluation measures", "Coverage, completeness, and query suitability"]
     ],
     credit: "BADM 554 course project. Tools: DuckDB and BigQuery. Team contributions are represented at a project-summary level.",
+    caseStudy: {
+      metrics: [
+        ["Course", "BADM 554"],
+        ["Analysis context", "CDOT 2025 service coordination analysis"],
+        ["Hourly fact", "fact_mobility_hourly · 1,331,272 rows"],
+        ["Daily fact", "fact_mobility_daily · 95,585 rows"],
+        ["Dimensions", "dim_date · 365 dates; dim_community_area · 77 areas; dim_mode · 4 modes"],
+        ["CTA mapping", "124 of 144 stations mapped; 20 unmapped stations represent 6.32M entries and 7,300 source rows"]
+      ],
+      overview: "A star-schema warehouse supporting CDOT 2025 service coordination analysis. The model separates hourly counts for Divvy, Taxi, and TNP from daily CTA ride totals, then connects both facts to shared date, community area, and mode dimensions.",
+      methodology: [
+        "Modeled fact_mobility_hourly with COUNT(*) for Divvy, Taxi, and TNP.",
+        "Modeled fact_mobility_daily with SUM(rides) for CTA.",
+        "Joined the facts to dim_date, dim_community_area, and dim_mode.",
+        "Mapped CTA stations through a lookup and compared hourly with daily Divvy totals."
+      ],
+      findings: [
+        ["CTA", "The Loop led with 23.9% of entries, or 26,534,554."],
+        ["Divvy", "Near North Side led with 14.8% of rides, or 1,131,245. The Loop ranked second with 650,997."],
+        ["Taxi", "Near North Side led with 20.7% of trips, or 1,535,416."],
+        ["TNP", "Near North Side led with 23.1% of trips, or 12,496,938."],
+        ["Peak hours", "Recorded peaks across analyzed modes fell between 4 PM and 7 PM. CTA was excluded from hourly analysis."]
+      ],
+      takeaways: [
+        "CTA station lookup mapped 124 of 144 stations. The unmatched stations account for 6.32M entries and 7,300 source rows.",
+        "TNP and Taxi coverage expanded from M6, with 31 observed TNP dates, to 365 dates in M7.",
+        "Divvy passed hourly-to-daily reconciliation with 0 mismatches across 24,221 checks.",
+        "Recorded activity describes observed use, not unmet demand."
+      ],
+      attribution: "Individual contribution within AN1 Team 10: Jisu An, Yifan Dong, Yongli Sun, and Emma Szponder. Dec 8, 2026. AI tools ChatGPT and Codex assisted with SQL, integration, and documentation; the team verified outputs."
+    },
     art: "mobility"
   },
   {
@@ -56,12 +87,41 @@ const projects = [
       ["Interpretation", "Distinguish observed price movement from causal attribution"]
     ],
     credit: "BADM 550 course project. AWG is the case context named in the project brief.",
+    caseStudy: {
+      metrics: [
+        ["Course", "BADM 550"],
+        ["Category scope", "13 household and non-food categories"],
+        ["Comparable items", "89 Best Choice items across 10 categories"],
+        ["Set aside", "25 items classified as non-comparable"],
+        ["AWG comparison", "919 items"]
+      ],
+      overview: "An analysis of private-label price gaps, cost pass-through, and price response in grocery wholesaling. The work compares Best Choice items with matched national brands and examines how same-quarter cost changes relate to observed prices.",
+      methodology: [
+        "Compared Best Choice prices with matched national-brand items.",
+        "Measured same-quarter pass-through separately for cost increases and cuts.",
+        "Estimated Paper/Plastic own-price elasticity and compared it with the unadjusted standard-formula result.",
+        "Reviewed Always Save prices against list cost."
+      ],
+      findings: [
+        ["Best Choice price gap", "Typical prices were 28% below matched national brands, with a 27.5% mean. 18 of 89 items fell in the 15% to 25% range. The AWG comparison was 23% across 919 items."],
+        ["Shelf variation", "Variation between items outweighed category averages: Disposable Dishes were at 4% versus storage bags at 40%, and Pellets at 8% versus charcoal bags at 36%."],
+        ["Cost pass-through", "Same-quarter pass-through occurred on 198 of 291 cost changes, or 68%, versus 32% for AWG. Pass-through was 73% on increases (180 of 246) and 40% on cuts (18 of 45)."],
+        ["Paper/Plastic elasticity", "Own-price elasticity was -1.07, ranging from -1.77 to -0.38 across 136 price changes, versus -1.59 from the unadjusted 1,716-row standard formula."],
+        ["Always Save", "Only 1 of 40 items, Plastic Wrap, was typically below list cost, at 26% below."]
+      ],
+      takeaways: [
+        "Audit price gaps at the shelf level rather than relying only on category averages.",
+        "Run small price tests on storage bags and verify competitor benchmarks for Pellets.",
+        "Review cost-cut pass-through rules."
+      ],
+      attribution: "Group report AWG 6 by Jia-Yun Liu, Kethan Naidu, Emma Elizabeth Szponder, and Wendy Zhang. BADM 550."
+    },
     art: "pricing"
   },
   {
     slug: "business-school-vision-study",
     title: "Business School Instagram Computer Vision Study",
-    year: "Year not listed",
+    year: "2026",
     category: "Data & Business Analytics",
     group: "analytics",
     course: "BDI 513",
@@ -75,82 +135,171 @@ const projects = [
       ["Quality checks", "Detection coverage, false positives, and manual review"]
     ],
     credit: "BDI 513 course project. Tools: Python, OpenCV, and MediaPipe.",
+    caseStudy: {
+      metrics: [
+        ["Course", "BDI 513"],
+        ["Schools", "8 Big Ten business schools"],
+        ["LinkedIn", "252 original posts"],
+        ["Instagram", "322 posts"],
+        ["Study period", "Aug 24 to Nov 10, 2026"]
+      ],
+      overview: "An executive summary examining post content and engagement across Gies, Kelley, Ross, Broad, Kellogg, Fisher, Daniels, and Wisconsin. Log-linear models included school fixed effects; all shown model results had p < 0.05.",
+      methodology: [
+        "Analyzed original LinkedIn posts and Instagram posts across the eight schools.",
+        "Compared engagement by post format, content type, caption length, account size, posting day, faces, and hashtags.",
+        "Estimated log-linear models with school fixed effects."
+      ],
+      findings: [
+        ["Achievement posts", "Earned about 1.8 times typical engagement, while representing 15% of LinkedIn and 9% of Instagram posts."],
+        ["Format and copy", "Carousels outperformed single photos by 55% on LinkedIn and 94% on Instagram. LinkedIn link posts trailed by 45%; Instagram CTAs trailed by 43%, with platform interaction p = 0.006. Instagram captions under 30 words were up 33%."],
+        ["Research content", "Research posts trailed overall by 49% on the chart, while recognition and personal stories were near typical, with indices from 86 to 93."],
+        ["Account size", "Larger LinkedIn accounts showed lower engagement rates, with rho = -0.79. Faces, posting day, and hashtags showed no clear link."]
+      ],
+      takeaways: [
+        "Achievement content showed strong engagement but represented a minority of posts on both platforms.",
+        "Illinois Gies published 2 to 3 times more research content than peers, at 27% of LinkedIn and 31% of Instagram posts. Research indices were 36 on LinkedIn and 21 on Instagram, compared with achievement indices of 150 and 274, respectively.",
+        "The Gies comparison uses small exploratory samples."
+      ],
+      attribution: "Team Connect 4 executive summary for BDI 513. The analysis covered Gies, Kelley, Ross, Broad, Kellogg, Fisher, Daniels, and Wisconsin."
+    },
     art: "vision"
   },
   {
-    slug: "ai-governance-analysis",
-    title: "Corporate AI Governance Policy & Empirical Exposure Analysis",
-    year: "Year not listed",
-    category: "Research & Strategy",
-    group: "research",
-    course: "Research & strategy",
-    focus: "Connecting organizational AI policies with a disciplined exposure framework.",
-    description: "A policy and empirical analysis concept examining how organizations describe and govern AI use. It pairs a structured review of governance commitments with a framework for assessing potential exposure, highlighting the difference between stated policy and measured practice.",
-    question: "How can AI governance commitments be compared with evidence of organizational exposure?",
-    method: ["Policy review", "Exposure framework", "Evidence mapping", "Governance analysis"],
-    metrics: [
-      ["Policy dimensions", "Accountability, transparency, risk oversight, and data practices"],
-      ["Exposure lens", "Documented indicators, scope, and evidence strength"],
-      ["Reporting principle", "Separate disclosed commitments from independently measured outcomes"]
-    ],
-    credit: "Research analysis. Specific organizations, sample size, and empirical estimates are not supplied in this portfolio summary.",
-    art: "governance"
-  },
-  {
     slug: "early-childhood-nutrition",
-    title: "Early Childhood Nutrition & Cognitive Performance Research Proposal",
-    year: "Year not listed",
+    title: "Early Childhood Nutrition and Long-Term Cognitive Performance Proposal",
+    year: "2026",
     category: "Research & Strategy",
     group: "research",
-    course: "Research proposal",
-    focus: "A research design exploring nutrition and cognitive performance in early childhood.",
-    description: "A proposal that brings nutrition science and developmental questions together. The design focuses on careful measurement, age-appropriate assessment, and responsible interpretation of the relationship between dietary factors and cognitive performance.",
-    question: "How might early childhood nutrition relate to measures of cognitive performance?",
-    method: ["Literature synthesis", "Research question design", "Measurement planning", "Ethics considerations"],
-    metrics: [
-      ["Population", "Early childhood, with eligibility to be defined by study protocol"],
-      ["Constructs", "Nutrition-related measures and age-appropriate cognitive outcomes"],
-      ["Status", "Proposal; no participant data or results are represented here"]
-    ],
-    credit: "Research proposal. This portfolio summary describes a study design, not completed human-subjects research.",
+    description: "An individual research proposal for a decade-long study of early nutrition and cognitive performance across childhood. The proposed design combines repeated dietary measures and age-appropriate cognitive assessments, with planned analyses that account for family and environmental factors.",
+    caseStudy: {
+      metrics: [
+        ["Course", "PSYC 363: Developmental Child Psychology Lab, UIUC"],
+        ["Instructor and date", "Dr. Christine Shenouda · August 2, 2026"],
+        ["Study design", "Proposed 10-year quasi-experimental longitudinal study"],
+        ["Participants", "N = 300 parent-child dyads recruited at 1 to 5 months, with oversampling in high-poverty Illinois communities"],
+        ["Developmental scope", "Seven milestones spanning 6 months to 10 years"],
+        ["Dietary measures", "Automated Multiple-Pass Method (AMPM) 24-hour dietary recalls and Food Frequency Questionnaires (FFQs)"],
+        ["Cognitive assessments", "Bayley-IV, WPPSI-IV, and WISC-V"],
+        ["Planned analysis", "Hierarchical linear modeling (HLM) and hierarchical multiple regression"],
+        ["Controls", "Income-to-needs ratio, caregiver education, and environmental threat"]
+      ],
+      overview: "The proposal examines the relationship between early nutrient deprivation and cognitive performance over childhood. It outlines a quasi-experimental longitudinal approach with repeated dietary and developmental assessments. The proposal's projected model values are hypothetical and are not collected study data.",
+      methodology: [
+        "Recruit parent-child dyads at 1 to 5 months, with oversampling in high-poverty Illinois communities.",
+        "Assess dietary intake using AMPM 24-hour dietary recalls and FFQs.",
+        "Assess cognition with Bayley-IV, WPPSI-IV, and WISC-V measures across seven milestones from 6 months to 10 years.",
+        "Plan HLM and hierarchical multiple regression, controlling for income-to-needs ratio, caregiver education, and environmental threat."
+      ],
+      findings: [
+        ["Expected or hypothetical model, not collected data", "Step 1 covariates: R² change .32; Income-to-Needs B = 3.42, Caregiver Education B = 2.15, and Environmental Threat B = -4.10. Step 2 Early Nutrient Deprivation: projected R² change .14, B = -6.85, SE = 1.45, beta = -0.42."]
+      ],
+      takeaways: [
+        "The proposal highlights potential relevance to SNAP and WIC policy.",
+        "Interpretation must account for sample attrition, caregiver reporting bias, and the non-causal limits of a quasi-experimental design.",
+        "Projected model values are illustrative only; they are not results from collected data."
+      ],
+      attribution: "Individual research proposal for PSYC 363: Developmental Child Psychology Lab at UIUC. Prepared by Emma Szponder for Instructor Dr. Christine Shenouda, August 2, 2026."
+    },
     art: "nutrition"
   },
   {
-    slug: "child-development-observation",
-    title: "Child Development Lab Classroom Observational Study",
+    slug: "urban-green-space-well-being",
+    title: "Urban Public Green Space and Well-Being: Group Debate Synthesis",
     year: "Year not listed",
     category: "Research & Strategy",
     group: "research",
-    course: "Observational study",
-    focus: "A structured observation of classroom experiences in a child development lab.",
-    description: "An observational study focused on classroom context and child development. The approach emphasizes clear operational definitions, consistent observation, and respectful handling of information in a learning environment.",
-    question: "What can structured observation reveal about classroom interactions and context?",
-    method: ["Observation protocol", "Behavioral coding", "Context notes", "Ethical practice"],
-    metrics: [
-      ["Unit of observation", "Classroom interactions defined by the study protocol"],
-      ["Process checks", "Protocol consistency and coding agreement"],
-      ["Reporting", "Contextual observations, not causal claims"]
-    ],
-    credit: "Child Development Lab observational study. Identifiable participant details are intentionally omitted.",
+    description: "An essay synthesizing a class debate on whether urban development should provide public green space to support human health and well-being. It brings theoretical perspectives and practical considerations together without naming individual classmates.",
+    caseStudy: {
+      metrics: [
+        ["Format", "Class debate synthesis essay"],
+        ["Central question", "Whether urban developments must provide public green space to promote human health and well-being"],
+        ["Frameworks", "Attention Restoration Theory and Stress Reduction Theory"]
+      ],
+      overview: "The essay synthesizes arguments about the health and well-being implications of public green space in urban development. It weighs proposed mental and physical health benefits against the limitations of uniform definitions and the practical conditions that shape access and use.",
+      methodology: [
+        "Synthesize perspectives raised in a class debate without identifying individual classmates.",
+        "Use Attention Restoration Theory and Stress Reduction Theory to frame potential benefits.",
+        "Consider critiques of rigid green-space definitions across different climates and cultures, including Li et al. (2023).",
+        "Assess practical considerations and risks described in Bosch and Meyer-Lindenberg (2019), Nieuwenhuijsen et al. (2017), and Manzo (2018)."
+      ],
+      findings: [
+        ["Potential benefits", "The synthesis covers mental and physical health benefits associated with urban green space."],
+        ["Context matters", "A rigid definition of green space may not fit varied climates and cultures."],
+        ["Implementation factors", "Neighborhood safety, maintenance capacity, income, and equity shape practical considerations."],
+        ["Potential risks", "Pollen and ticks are included among the concerns weighed in the debate."]
+      ],
+      takeaways: [
+        "Prioritize restorative natural environments while adapting their form to local context.",
+        "Consider maintenance capacity and community equity when evaluating green-space provision."
+      ],
+      attribution: "Group debate synthesis essay. Individual classmates are not named."
+    },
+    art: "governance"
+  },
+  {
+    slug: "radio-communications-human-factors",
+    title: "Radio Communications System Human Factors Critique",
+    year: "Year not listed",
+    category: "Research & Strategy",
+    group: "research",
+    description: "An individual course presentation examining radio wave communications through cognitive and perceptual psychology. The critique considers how signal conditions and workload interact with attention, interpretation, and response.",
+    caseStudy: {
+      metrics: [
+        ["Course", "EPSY 456"],
+        ["Format", "Individual course presentation"],
+        ["Perspective", "Cognitive and perceptual psychology"]
+      ],
+      overview: "The presentation critiques radio wave communications through the effects of noise and high workload on human performance. It applies cognitive and perceptual frameworks to consider how operators detect, interpret, and attend to interrupted or competing signals.",
+      methodology: [
+        "Apply Signal Detection Theory to misses and false alarms.",
+        "Consider perceptual sensitivity and vigilance decrement under signal noise and high workload.",
+        "Use Gestalt continuity to examine how listeners may fill in interrupted transmissions from context.",
+        "Apply cognitive load concepts, including selective attention and inattentional deafness."
+      ],
+      findings: [
+        ["Signal detection", "Signal noise and workload can be examined in relation to misses, false alarms, and perceptual sensitivity."],
+        ["Vigilance and continuity", "The critique considers vigilance decrement and the role of context in interpreting interrupted transmissions."],
+        ["Attention and workload", "Selective attention and inattentional deafness are relevant to how messages are noticed and processed."]
+      ],
+      takeaways: [
+        "Reduce noise and the conditions that contribute to false alarms and misses.",
+        "Introduce multimodal cues. An air traffic control and aircraft distress-alert concept illustrates distinguishing aircraft types and alerting operators.",
+        "Simplify interfaces through message chunking and cognitive offloading, including the option to review saved messages later."
+      ],
+      attribution: "Individual EPSY 456 course presentation by Emma Szponder."
+    },
     art: "classroom"
   },
   {
-    slug: "platos-closet-campaign",
-    title: "Brand Campaign & Social Media Copywriting Portfolio",
+    slug: "las-profile-awards-records",
+    title: "Profile and External Awards Record Updates in LAS Records",
     year: "Year not listed",
-    category: "Research & Strategy",
-    group: "research",
-    course: "Plato's Closet",
-    focus: "Brand-aware campaign concepts and social copy for a resale retailer.",
-    description: "A creative portfolio of campaign thinking and social media copy for Plato's Closet. The work balances recognizable brand voice with concise, audience-aware messages designed for fast-moving social formats.",
-    question: "How can short-form copy make a resale message feel relevant and on-brand?",
-    method: ["Brand voice", "Audience framing", "Campaign concepts", "Social copywriting"],
-    metrics: [
-      ["Creative outputs", "Campaign concepts and platform-ready copy"],
-      ["Review criteria", "Voice consistency, clarity, and audience relevance"],
-      ["Measurement plan", "Engagement and action metrics depend on campaign deployment"]
-    ],
-    credit: "Brand campaign and copywriting work for Plato's Closet. This summary does not imply live campaign performance.",
+    category: "Data & Business Analytics",
+    group: "analytics",
+    description: "Work in LAS records updating profile information and external awards records. The process centers on careful verification, consistent record conventions, and clear documentation while protecting private and confidential information.",
+    caseStudy: {
+      metrics: [
+        ["Work context", "LAS records"],
+        ["Record types", "Profile information and external awards records"],
+        ["Operating standards", "Accuracy, consistency, clear documentation, and privacy"]
+      ],
+      overview: "This work updates institutional profile information and external awards records in LAS records. Dependable updates require verified details, consistent conventions, and careful handling of information.",
+      methodology: [
+        "Verify details before updating records.",
+        "Maintain consistent formatting and naming conventions.",
+        "Document updates clearly.",
+        "Avoid exposing private or confidential record data."
+      ],
+      findings: [
+        ["Record quality", "Verification and consistent conventions support accurate, dependable institutional profiles and recognition tracking."],
+        ["Responsible handling", "Clear documentation and privacy-conscious practices are part of reliable record maintenance."]
+      ],
+      takeaways: [
+        "Apply quality checks before and during record updates.",
+        "Protect private and confidential information while maintaining institutional records."
+      ],
+      attribution: "Work in LAS records updating profile information and external awards records. No private or confidential record details are included."
+    },
     art: "campaign"
   }
 ];
@@ -206,27 +355,52 @@ function renderProjects(filter = "all") {
   `).join("");
 }
 
+function renderCaseStudy(caseStudy) {
+  return `
+    <h3>Overview</h3>
+    <p>${caseStudy.overview}</p>
+    <h3>Summary metrics</h3>
+    <dl class="case-metrics">${caseStudy.metrics.map(([label, value]) => `
+      <div><dt>${label}</dt><dd>${value}</dd></div>
+    `).join("")}</dl>
+    <h3>Methodology</h3>
+    <ul class="case-list">${caseStudy.methodology.map(item => `<li>${item}</li>`).join("")}</ul>
+    <h3>Key findings</h3>
+    <div class="finding-list">${caseStudy.findings.map(([label, detail]) => `
+      <article><h4>${label}</h4><p>${detail}</p></article>
+    `).join("")}</div>
+    <h3>Takeaways</h3>
+    <ul class="case-list">${caseStudy.takeaways.map(item => `<li>${item}</li>`).join("")}</ul>
+    <p class="dialog-credit">${caseStudy.attribution}</p>
+  `;
+}
+
 function openProject(slug, trigger) {
   const project = projects.find(item => item.slug === slug);
   if (!project) return;
   lastFocusedElement = trigger;
+  const projectDetails = project.caseStudy
+    ? renderCaseStudy(project.caseStudy)
+    : `
+      <div class="dialog-callout">
+        <div><span class="dialog-label">CONTEXT</span><span class="dialog-value">${project.course}</span></div>
+        <div><span class="dialog-label">PROJECT FOCUS</span><span class="dialog-value">${project.focus}</span></div>
+      </div>
+      <h3>The question</h3>
+      <p>${project.question}</p>
+      <h3>Approach &amp; methodology</h3>
+      <ul class="method-list">${project.method.map(item => `<li>${item}</li>`).join("")}</ul>
+      <h3>Summary &amp; measures</h3>
+      <table class="summary-table">
+        <tbody>${project.metrics.map(([label, value]) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`).join("")}</tbody>
+      </table>
+      <p class="dialog-credit">${project.credit}</p>
+    `;
   dialogContent.innerHTML = `
     <div class="dialog-topline"><span>${project.category.toUpperCase()}</span><span aria-hidden="true">/</span><span>${project.year}</span></div>
     <h2 id="dialog-title">${project.title}</h2>
     <p class="dialog-lede">${project.description}</p>
-    <div class="dialog-callout">
-      <div><span class="dialog-label">CONTEXT</span><span class="dialog-value">${project.course}</span></div>
-      <div><span class="dialog-label">PROJECT FOCUS</span><span class="dialog-value">${project.focus}</span></div>
-    </div>
-    <h3>The question</h3>
-    <p>${project.question}</p>
-    <h3>Approach &amp; methodology</h3>
-    <ul class="method-list">${project.method.map(item => `<li>${item}</li>`).join("")}</ul>
-    <h3>Summary &amp; measures</h3>
-    <table class="summary-table">
-      <tbody>${project.metrics.map(([label, value]) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`).join("")}</tbody>
-    </table>
-    <p class="dialog-credit">${project.credit}</p>
+    ${projectDetails}
     ${project.link ? `<a class="dialog-external" href="${project.link}" target="_blank" rel="noreferrer">${project.linkText} <span aria-hidden="true">↗</span></a>` : ""}
   `;
   if (!dialog.open) dialog.showModal();
